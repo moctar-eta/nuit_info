@@ -1,7 +1,7 @@
 /* =====================================================================
    Le Village Numérique Résistant – feuille de style unique
-   Direction : « le tract imprimé en risographie » — papier recyclé,
-   deux encres (bleu nuit + jaune vif) légèrement décalées, grain, trames.
+   Direction : « la Nuit » — fond bleu nuit, texte clair, accent vert vif
+   et ambre (dans l'esprit des projets primés en 2025), titres en deux encres décalées.
    1. Variables  2. Base  3. Mise en page  4. Composants  5. Sections
    6. Responsive  7. Accessibilité / mouvement
    Règle d'équipe : n'utiliser QUE les variables ci-dessous.
@@ -11,20 +11,23 @@
 /* ---------- 1. Variables ---------- */
 :root {
   /* Papier et encres */
-  --papier: #E7E9E1;          /* papier recyclé gris-vert */
-  --papier-clair: #F3F4EE;    /* feuille posée sur la table */
-  --encre: #1E2B5C;           /* encre bleu nuit : texte principal */
-  --encre-douce: #3F4A75;     /* texte secondaire */
-  --encre-faible: #5D6688;    /* notes, légendes */
-  --rose: #FFD400;            /* jaune vif risographe : accent dominant (décor) */
-  --rose-texte: #3255A4;      /* le jaune n'est pas lisible en petit : bleu pour les petits titres */
-  --jaune-texte: #7A5D00;     /* jaune foncé lisible (icônes, trophée) */
-  --vert: #00A95C;            /* vert risographe : durable, bonne réponse */
-  --vert-texte: #00714A;
-  --bleu: #3255A4;            /* bleu fédéral : troisième encre, rare */
-  --rouge: #E4372A;           /* menaces, erreurs */
-  --orange: #F07B1D;          /* réponse moyenne */
-  --gris: #8A8F9E;            /* l'« empire » : achat neuf */
+  /* Mode nuit : les noms « papier » et « encre » sont gardés pour ne rien casser,
+     mais le papier est désormais le fond sombre et l'encre le texte clair. */
+  --papier: #0E1726;          /* fond bleu nuit */
+  --papier-clair: #15223A;    /* feuilles et encadrés */
+  --fond-profond: #09101C;    /* pied de page */
+  --encre: #E8EEF2;           /* texte principal, traits */
+  --encre-douce: #B6C2CE;     /* texte secondaire */
+  --encre-faible: #8C99A8;    /* notes, légendes */
+  --rose: #2EE59D;            /* vert vif : accent dominant */
+  --rose-texte: #F5A524;      /* ambre : second accent (petits titres) */
+  --jaune-texte: #F5A524;     /* ambre (icônes, trophée) */
+  --vert: #2EE59D;            /* durable, bonne réponse */
+  --vert-texte: #2EE59D;
+  --bleu: #6E9BFF;            /* troisième encre, rare */
+  --rouge: #FF5A4E;           /* menaces, erreurs */
+  --orange: #F5A524;          /* réponse moyenne */
+  --gris: #6B7686;            /* l'« empire » : achat neuf */
 
   /* Anciens noms conservés pour compatibilité avec les classes existantes */
   --village: var(--bleu);
@@ -36,7 +39,7 @@
   --texte-doux: var(--encre-douce);
   --texte-faible: var(--encre-faible);
 
-  --trait: rgba(30, 43, 92, .22);
+  --trait: rgba(232, 238, 242, .2);
   --trait-fort: var(--encre);
   --decalage: 7px 7px 0 var(--rose);   /* mauvais repérage de l'encre jaune */
 
@@ -48,7 +51,7 @@
   --entete-h: 68px;
 
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .17 0 0 0 0 .36 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 /* ---------- 2. Base ---------- */
@@ -66,7 +69,7 @@ body {
 /* Grain du papier, sur toute la page */
 body::after {
   content: ""; position: fixed; inset: 0; z-index: 200; pointer-events: none;
-  background-image: var(--grain); opacity: .28; mix-blend-mode: multiply;
+  background-image: var(--grain); opacity: .16; mix-blend-mode: screen;
 }
 [dir="rtl"] body { line-height: 1.9; }
 img, svg { display: block; max-width: 100%; }
@@ -83,11 +86,11 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 legend { padding: 0; }
 main:focus { outline: none; }
 :focus-visible { outline: 3px solid var(--encre); outline-offset: 3px; border-radius: 2px; }
-::selection { background: var(--rose); color: var(--encre); }
+::selection { background: var(--rose); color: var(--papier); }
 
 .lien-evitement {
   position: absolute; inset-inline-start: 1rem; top: -100px; z-index: 300;
-  background: var(--encre); color: var(--papier); padding: .6rem 1rem; font-weight: 700;
+  background: var(--rose); color: var(--papier); padding: .6rem 1rem; font-weight: 700;
 }
 .lien-evitement:focus { top: 1rem; }
 
@@ -97,9 +100,9 @@ main:focus { outline: none; }
 /* Sections alternées : trame hachurée et en-tête poussé de l'autre côté → lecture en zigzag */
 .section-alt {
   background:
-    repeating-linear-gradient(-45deg, rgba(30, 43, 92, .045) 0 1.5px, transparent 1.5px 9px),
+    repeating-linear-gradient(-45deg, rgba(232, 238, 242, .035) 0 1.5px, transparent 1.5px 9px),
     var(--papier);
-  border-block: 2px solid var(--encre);
+  border-block: 2px solid var(--trait);
 }
 .section-entete { max-width: 44rem; margin-bottom: 3rem; }
 .section-alt .section-entete { margin-inline-start: auto; }
@@ -121,12 +124,12 @@ main:focus { outline: none; }
   display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
   min-height: 50px; padding: .7rem 1.45rem; border-radius: var(--rayon);
   font-weight: 700; text-decoration: none; cursor: pointer;
-  color: var(--papier-clair); background: var(--encre); border: 2px solid var(--encre);
+  color: var(--papier); background: var(--rose); border: 2px solid var(--rose);
   transition: transform .15s ease, box-shadow .15s ease;
 }
-.btn:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--rose); }
+.btn:hover { transform: translate(-3px, -3px); box-shadow: 5px 5px 0 var(--rose-texte); }
 .btn:active { transform: none; box-shadow: 0 0 0 var(--rose); }
-.btn-secondaire { background: transparent; color: var(--encre); }
+.btn-secondaire { background: transparent; color: var(--encre); border-color: var(--encre); }
 .btn-secondaire:hover { background: var(--papier-clair); }
 .btn-fantome { background: transparent; color: var(--encre); border-color: var(--trait); }
 .btn-fantome:hover { border-color: var(--encre); box-shadow: none; transform: none; }
@@ -136,14 +139,14 @@ main:focus { outline: none; }
   background: transparent; color: var(--encre); border: 2px solid var(--encre); border-radius: var(--rayon);
 }
 [dir="rtl"] .fleche { transform: scaleX(-1); }
-[dir="rtl"] .btn:hover { transform: translate(3px, -3px); box-shadow: -5px 5px 0 var(--rose); }
+[dir="rtl"] .btn:hover { transform: translate(3px, -3px); box-shadow: -5px 5px 0 var(--rose-texte); }
 
 /* Feuilles imprimées : réservées aux zones où l'on agit (diagnostic, jeu, simulateur) */
 .carte { border-radius: var(--rayon); }
 .carte p:last-child { margin-bottom: 0; }
 .carte-large, .carte-verre, .simu-reglages {
   background: var(--papier-clair);
-  border: 2px solid var(--encre);
+  border: 2px solid rgba(232, 238, 242, .55);
   box-shadow: var(--decalage);
   padding: clamp(1.4rem, 4vw, 2.75rem);
 }
@@ -180,12 +183,12 @@ main:focus { outline: none; }
 .choix-lettre {
   flex: none; display: grid; place-items: center; width: 34px; height: 34px;
   font-family: var(--affiche); font-size: 1.25rem; line-height: 1; padding-top: .15em;
-  color: var(--encre); background: var(--rose); border-radius: 50%;
+  color: var(--papier); background: var(--rose); border-radius: 50%;
 }
-.choix-bon { border-color: var(--vert-texte); background: rgba(0, 169, 92, .13); }
+.choix-bon { border-color: var(--vert); background: rgba(46, 229, 157, .14); }
 .choix-ideal { border-color: var(--vert-texte); border-style: dashed; }
-.choix-moyen { border-color: var(--orange); background: rgba(240, 123, 29, .12); }
-.choix-faux { border-color: var(--rouge); background: rgba(228, 55, 42, .1); }
+.choix-moyen { border-color: var(--orange); background: rgba(245, 165, 36, .12); }
+.choix-faux { border-color: var(--rouge); background: rgba(255, 90, 78, .12); }
 .choix-grise { opacity: .4; }
 
 .retour { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 1.6rem; }
@@ -210,10 +213,10 @@ main:focus { outline: none; }
 /* En-tête */
 .site-entete {
   position: sticky; top: 0; z-index: 50; height: var(--entete-h);
-  background: rgba(231, 233, 225, .92); backdrop-filter: blur(8px);
+  background: rgba(14, 23, 38, .88); backdrop-filter: blur(10px);
   border-bottom: 2px solid transparent; transition: border-color .25s;
 }
-.site-entete.defile { border-bottom-color: var(--encre); }
+.site-entete.defile { border-bottom-color: var(--trait); }
 .entete-ligne { height: 100%; display: flex; align-items: center; gap: 1.5rem; }
 .logo {
   display: flex; align-items: center; gap: .6rem; margin-inline-end: auto;
@@ -229,8 +232,8 @@ main:focus { outline: none; }
 .nav a.actif { color: var(--encre); }
 /* Section active : coup de surligneur rose */
 .nav a.actif::before {
-  content: ""; position: absolute; inset-inline: .45rem; bottom: 9px; height: 10px; z-index: -1;
-  background: var(--rose); transform: skewX(-12deg);
+  content: ""; position: absolute; inset-inline: .45rem; bottom: 6px; height: 3px;
+  background: var(--rose); box-shadow: 0 0 10px var(--rose);
 }
 .entete-actions { display: flex; align-items: center; gap: .5rem; }
 .burger { display: none; }
@@ -241,13 +244,13 @@ main:focus { outline: none; }
 .hero-fond {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(circle, #E8B800 2.4px, transparent 2.9px) 0 0 / 11px 11px,
+    radial-gradient(circle, var(--rose-texte) 1.8px, transparent 2.3px) 0 0 / 11px 11px,
     radial-gradient(circle, var(--vert) 1.7px, transparent 2.2px) 0 0 / 9px 9px;
   -webkit-mask: radial-gradient(28rem 24rem at 88% 18%, #000 25%, transparent 70%),
                 radial-gradient(20rem 16rem at 8% 96%, #000 15%, transparent 70%);
   mask: radial-gradient(28rem 24rem at 88% 18%, #000 25%, transparent 70%),
         radial-gradient(20rem 16rem at 8% 96%, #000 15%, transparent 70%);
-  opacity: .55;
+  opacity: .3;
 }
 [dir="rtl"] .hero-fond {
   -webkit-mask: radial-gradient(28rem 24rem at 12% 18%, #000 25%, transparent 70%),
@@ -269,8 +272,8 @@ main:focus { outline: none; }
 .riso-encre .riso-ligne { overflow: hidden; padding-block: .06em .02em; margin-block: -.06em -.02em; }
 .riso-ligne-txt { display: block; }
 .riso-calque {
-  position: absolute; inset: 0; z-index: 2; display: block; pointer-events: none;
-  color: var(--rose); mix-blend-mode: multiply;
+  position: absolute; inset: 0; z-index: 0; display: block; pointer-events: none;
+  color: var(--rose); opacity: .9;
   translate: .07em .05em;
 }
 [dir="rtl"] .riso-calque { translate: -.07em .05em; }
@@ -280,12 +283,12 @@ main:focus { outline: none; }
 .hero-carte {
   margin-top: clamp(0rem, 6vw, 5rem); padding: 1.6rem 1.6rem 1.75rem;
   background: var(--papier-clair); border: 2px solid var(--encre);
-  box-shadow: 7px 7px 0 var(--vert);
+  box-shadow: 7px 7px 0 var(--rose-texte);
   rotate: -2.5deg; position: relative;
 }
 .hero-carte::before { /* bout de scotch */
   content: ""; position: absolute; top: -14px; inset-inline-start: 50%; width: 92px; height: 26px; translate: -50% 0;
-  background: rgba(255, 212, 0, .42); rotate: 3deg;
+  background: rgba(245, 165, 36, .55); rotate: 3deg;
 }
 [dir="rtl"] .hero-carte::before { translate: 50% 0; }
 .hero-carte-titre { font-family: var(--affiche); font-size: 1.55rem; line-height: 1.1; color: var(--encre); margin-bottom: 1.1rem; }
@@ -308,7 +311,7 @@ main:focus { outline: none; }
 .stat { display: flex; flex-direction: column-reverse; gap: .35rem; padding: 1.25rem 1.5rem 0; border-inline-start: 2px dashed var(--trait); }
 .stat:first-child { border-inline-start: 0; padding-inline-start: 0; }
 .stat dd { margin: 0; font-family: var(--affiche); font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1; color: var(--encre); }
-.stat dd span { background: linear-gradient(transparent 58%, rgba(255, 212, 0, .6) 58%, rgba(255, 212, 0, .6) 92%, transparent 92%); padding-inline: .1em; }
+.stat dd span { background: linear-gradient(transparent 58%, rgba(46, 229, 157, .35) 58%, rgba(46, 229, 157, .35) 92%, transparent 92%); padding-inline: .1em; }
 .stat dt { color: var(--encre-douce); font-size: .97rem; }
 
 /* Enjeux : un manifeste, une ligne par grief */
@@ -326,7 +329,7 @@ main:focus { outline: none; }
 .carte-pilier { position: relative; padding: 0 1.75rem 1rem; border-inline-end: 2px solid var(--encre); }
 .carte-pilier::before { content: ""; display: block; height: 14px; margin: 0 -1.75rem 1.75rem; }
 .accent-village::before { background: var(--bleu); }
-.accent-magenta::before { background: var(--rose); }
+.accent-magenta::before { background: var(--rose-texte); }
 .accent-durable::before { background: var(--vert); }
 .carte-pilier h3 { font-size: 2rem; }
 
@@ -343,12 +346,12 @@ main:focus { outline: none; }
 .liste-conseils li { counter-increment: c; display: flex; gap: .8rem; color: var(--encre); }
 .liste-conseils li::before {
   content: counter(c); flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: .05rem;
-  border-radius: 50%; background: var(--rose); color: var(--encre); font-family: var(--affiche); font-size: 1.05rem; padding-top: .15em; line-height: 1;
+  border-radius: 50%; background: var(--rose); color: var(--papier); font-family: var(--affiche); font-size: 1.05rem; padding-top: .15em; line-height: 1;
 }
 .anneau { position: relative; width: 160px; height: 160px; flex: none; }
 .anneau svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .anneau circle { fill: none; stroke-width: 14; }
-.anneau-fond { stroke: rgba(30, 43, 92, .12); }
+.anneau-fond { stroke: rgba(232, 238, 242, .12); }
 .anneau-valeur { stroke: var(--vert); transition: stroke-dashoffset 1.1s cubic-bezier(.2, .8, .2, 1); }
 .anneau-texte { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--affiche); font-size: 3rem; line-height: 1; }
 .anneau-texte small { font-family: var(--police); font-size: .9rem; color: var(--encre-faible); margin-top: .2rem; }
@@ -368,7 +371,7 @@ input[type="range"] {
 [dir="rtl"] input[type="range"] { background: linear-gradient(270deg, var(--rose) var(--pct), var(--papier) var(--pct)); }
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
-  background: var(--encre); border: 4px solid var(--papier-clair); box-shadow: 0 0 0 2px var(--encre);
+  background: var(--rose); border: 4px solid var(--papier-clair); box-shadow: 0 0 0 2px var(--encre);
 }
 input[type="range"]::-moz-range-thumb {
   width: 18px; height: 18px; border-radius: 50%;
@@ -400,17 +403,17 @@ input[type="range"]::-moz-range-thumb {
 }
 .jeu-hud strong { color: var(--encre); font-family: var(--affiche); font-size: 1.4rem; font-weight: 400; }
 .boucliers { display: flex; gap: .35rem; }
-.bouclier-plein { color: var(--vert-texte); fill: rgba(0, 169, 92, .3); }
+.bouclier-plein { color: var(--vert); fill: rgba(46, 229, 157, .25); }
 .bouclier-vide { color: var(--gris); }
 /* La menace : un avis placardé à l'encre rouge */
 .menace {
   padding: 1.25rem 1.5rem; margin-bottom: 1.6rem;
-  background: rgba(228, 55, 42, .07); border: 3px solid var(--rouge);
+  background: rgba(255, 90, 78, .08); border: 3px solid var(--rouge);
 }
 .menace .sur-titre { color: var(--rouge); margin-bottom: .2rem; }
 .menace-texte { margin: 0; font-family: var(--affiche); font-size: clamp(1.5rem, 3.2vw, 2.1rem); line-height: 1.15; color: var(--encre); }
 [dir="rtl"] .menace-texte { line-height: 1.5; }
-.menace-repoussee { border-color: var(--vert); background: rgba(0, 169, 92, .1); }
+.menace-repoussee { border-color: var(--vert); background: rgba(46, 229, 157, .1); }
 .menace-touche { animation: secousse .4s; }
 @keyframes secousse { 25% { transform: translateX(-6px) rotate(-.5deg); } 75% { transform: translateX(6px) rotate(.5deg); } }
 .choix-3 { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
@@ -426,9 +429,9 @@ input[type="range"]::-moz-range-thumb {
   z-index: 1; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   background: var(--papier-clair); border: 2px solid var(--encre); color: var(--encre);
 }
-.frise-etape:last-child .frise-point { background: var(--vert); }
+.frise-etape:last-child .frise-point { background: var(--vert); color: var(--papier); border-color: var(--vert); }
 .frise-etape .carte { width: 100%; height: 100%; padding: 0; }
-.frise .frise-num { margin: 0 0 .25rem; font-family: var(--affiche); font-size: 2.6rem; line-height: 1; color: var(--rose); -webkit-text-stroke: 1px var(--encre); }
+.frise .frise-num { margin: 0 0 .25rem; font-family: var(--affiche); font-size: 2.6rem; line-height: 1; color: var(--rose-texte); }
 .frise h3 { font-size: 1.4rem; }
 .frise p { font-size: .97rem; }
 
@@ -442,13 +445,13 @@ input[type="range"]::-moz-range-thumb {
 .appel { display: flex; justify-content: flex-start; margin-top: 3rem; padding: 0; background: none; border: 0; box-shadow: none !important; }
 
 /* Pied de page : bande d'encre pleine */
-.pied { padding-block: 2.25rem; background: var(--encre); color: var(--papier); }
+.pied { padding-block: 2.25rem; background: var(--fond-profond); color: var(--encre); border-top: 2px solid var(--trait); }
 .pied-ligne { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-.pied p { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .97rem; color: var(--papier); }
-.pied-liens { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; font-size: .97rem; color: rgba(231, 233, 225, .75); }
-.pied-liens a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--papier); text-decoration: underline; text-decoration-color: var(--rose); }
+.pied p { display: flex; align-items: center; gap: .6rem; margin: 0; font-size: .97rem; color: var(--encre); }
+.pied-liens { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; font-size: .97rem; color: var(--encre-faible); }
+.pied-liens a { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; color: var(--encre); text-decoration: underline; text-decoration-color: var(--rose); }
 .pied-liens a:hover { color: var(--rose); }
-.pied :focus-visible { outline-color: var(--papier); }
+.pied :focus-visible { outline-color: var(--rose); }
 
 /* Clés du village (en-tête) */
 .cles {
@@ -462,7 +465,7 @@ input[type="range"]::-moz-range-thumb {
   border: 1.5px dashed var(--encre-faible); color: var(--encre-faible);
 }
 .cle-fente svg { opacity: .35; }
-.cle-gagnee { border: 2px solid var(--encre); background: var(--rose); color: var(--encre); }
+.cle-gagnee { border: 2px solid var(--rose); background: var(--rose); color: var(--papier); box-shadow: 0 0 10px rgba(46, 229, 157, .45); }
 .cle-gagnee svg { opacity: 1; }
 .cles-compte { font-family: var(--affiche); font-size: 1.2rem; line-height: 1; padding-top: .15em; }
 
@@ -499,7 +502,7 @@ input[type="range"]::-moz-range-thumb {
 .village-compte span {
   display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
   font-family: var(--affiche); font-size: 3rem; line-height: 1; padding-top: .12em;
-  background: var(--rose); border: 3px solid var(--encre); color: var(--encre);
+  background: var(--rose); border: 3px solid var(--rose); color: var(--papier);
 }
 .liens-cles { display: flex; flex-wrap: wrap; gap: .6rem; }
 .liens-cles a {
@@ -507,8 +510,11 @@ input[type="range"]::-moz-range-thumb {
   border: 2px dashed var(--encre); border-radius: var(--rayon); font-weight: 700; text-decoration: none; color: var(--encre);
 }
 .liens-cles a:hover { border-style: solid; background: var(--papier); }
-.village-libere { background: var(--rose); box-shadow: 8px 8px 0 var(--vert); }
-.village-libere p { color: var(--encre); }
+.village-libere { background: var(--rose); border-color: var(--rose); box-shadow: 8px 8px 0 var(--rose-texte); color: var(--papier); }
+.village-libere p, .village-libere h3 { color: var(--papier); }
+.village-libere .btn-secondaire { color: var(--papier); border-color: var(--papier); }
+.village-libere .mira-svg g[stroke] { stroke: var(--papier); }
+.village-libere .mira-svg rect, .village-libere .mira-svg circle { fill: var(--papier); }
 .village-libere .mira-svg { animation: battement 1.6s ease-in-out infinite; transform-origin: 50% 80%; }
 
 /* Apparition au défilement : volontairement neutre, le seul grand mouvement est l'ouverture */

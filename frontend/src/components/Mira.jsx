@@ -1,14 +1,14 @@
 import { useLang } from "../i18n/LangContext.jsx";
 
 // Mira, la papillonne du village : le guide du site.
-// Dessinée comme un tirage risographe (deux encres décalées, en multiply).
+// Dessinée comme un tirage risographe (encres vert et ambre, contours clairs).
 export function MiraSvg({ taille = 64 }) {
   return (
     <svg className="mira-svg" width={taille} height={taille} viewBox="0 0 64 64" aria-hidden="true">
-      <g style={{ mixBlendMode: "multiply" }}>
+      <g>
         {/* encre jaune : ailes du haut */}
-        <path d="M31 30 C24 14 9 8 6 16 C3 25 14 32 31 33 Z" fill="var(--rose)" />
-        <path d="M33 30 C40 14 55 8 58 16 C61 25 50 32 33 33 Z" fill="var(--rose)" />
+        <path d="M31 30 C24 14 9 8 6 16 C3 25 14 32 31 33 Z" fill="var(--rose-texte)" />
+        <path d="M33 30 C40 14 55 8 58 16 C61 25 50 32 33 33 Z" fill="var(--rose-texte)" />
         {/* encre verte : ailes du bas, légèrement décalées */}
         <path d="M31 34 C20 35 12 42 15 49 C18 55 27 49 31 38 Z" fill="var(--vert)" transform="translate(1.5 1)" />
         <path d="M33 34 C44 35 52 42 49 49 C46 55 37 49 33 38 Z" fill="var(--vert)" transform="translate(1.5 1)" />
@@ -25,8 +25,8 @@ export function MiraSvg({ taille = 64 }) {
       <rect x="29.5" y="21" width="5" height="27" rx="2.5" fill="var(--encre)" />
       <circle cx="22" cy="12" r="2" fill="var(--encre)" />
       <circle cx="42" cy="12" r="2" fill="var(--encre)" />
-      <circle cx="31" cy="25" r="1" fill="var(--papier-clair)" />
-      <circle cx="33" cy="25" r="1" fill="var(--papier-clair)" />
+      <circle cx="31" cy="25" r="1" fill="var(--papier)" />
+      <circle cx="33" cy="25" r="1" fill="var(--papier)" />
     </svg>
   );
 }
