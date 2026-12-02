@@ -2,7 +2,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { ArrowRight, Check, Swords } from "lucide-react";
 import { useLang } from "../i18n/LangContext.jsx";
 
-// Ouverture de la page : le titre s'« imprime » en deux encres (bleu nuit puis rose fluo)
+// Ouverture de la page : le titre s'« imprime » en deux encres (bleu nuit puis jaune vif)
 // qui glissent jusqu'au repérage, comme un tirage risographe. Désactivé si l'utilisateur
 // préfère réduire les animations.
 const ENCRE = 0.75;   // durée d'une ligne d'encre bleue
@@ -41,7 +41,7 @@ export default function Hero() {
                 </span>
               ))}
             </span>
-            {/* Second passage, encre rose : purement décoratif. */}
+            {/* Second passage, encre jaune : purement décoratif. */}
             <motion.span
               className="riso-calque"
               aria-hidden="true"

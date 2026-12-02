@@ -1,7 +1,7 @@
 /* =====================================================================
    Le Village Numérique Résistant – feuille de style unique
    Direction : « le tract imprimé en risographie » — papier recyclé,
-   deux encres (bleu nuit + rose fluo) légèrement décalées, grain, trames.
+   deux encres (bleu nuit + jaune vif) légèrement décalées, grain, trames.
    1. Variables  2. Base  3. Mise en page  4. Composants  5. Sections
    6. Responsive  7. Accessibilité / mouvement
    Règle d'équipe : n'utiliser QUE les variables ci-dessous.
@@ -16,8 +16,9 @@
   --encre: #1E2B5C;           /* encre bleu nuit : texte principal */
   --encre-douce: #3F4A75;     /* texte secondaire */
   --encre-faible: #5D6688;    /* notes, légendes */
-  --rose: #FF48B0;            /* rose fluo risographe : accent dominant (décor) */
-  --rose-texte: #B8126F;      /* rose lisible pour du petit texte */
+  --rose: #FFD400;            /* jaune vif risographe : accent dominant (décor) */
+  --rose-texte: #3255A4;      /* le jaune n'est pas lisible en petit : bleu pour les petits titres */
+  --jaune-texte: #7A5D00;     /* jaune foncé lisible (icônes, trophée) */
   --vert: #00A95C;            /* vert risographe : durable, bonne réponse */
   --vert-texte: #00714A;
   --bleu: #3255A4;            /* bleu fédéral : troisième encre, rare */
@@ -37,7 +38,7 @@
 
   --trait: rgba(30, 43, 92, .22);
   --trait-fort: var(--encre);
-  --decalage: 7px 7px 0 var(--rose);   /* mauvais repérage de l'encre rose */
+  --decalage: 7px 7px 0 var(--rose);   /* mauvais repérage de l'encre jaune */
 
   --rayon: 4px;
   --rayon-petit: 3px;
@@ -154,7 +155,7 @@ main:focus { outline: none; }
   border-radius: 50%; border: 2px solid currentColor;
 }
 .pastille-village { color: var(--bleu); }
-.pastille-magenta { color: var(--rose-texte); }
+.pastille-magenta { color: var(--jaune-texte); }
 .pastille-durable { color: var(--vert-texte); }
 .pastille-alerte { color: var(--rouge); }
 
@@ -240,7 +241,7 @@ main:focus { outline: none; }
 .hero-fond {
   position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    radial-gradient(circle, var(--rose) 2.1px, transparent 2.6px) 0 0 / 11px 11px,
+    radial-gradient(circle, #E8B800 2.4px, transparent 2.9px) 0 0 / 11px 11px,
     radial-gradient(circle, var(--vert) 1.7px, transparent 2.2px) 0 0 / 9px 9px;
   -webkit-mask: radial-gradient(28rem 24rem at 88% 18%, #000 25%, transparent 70%),
                 radial-gradient(20rem 16rem at 8% 96%, #000 15%, transparent 70%);
@@ -284,7 +285,7 @@ main:focus { outline: none; }
 }
 .hero-carte::before { /* bout de scotch */
   content: ""; position: absolute; top: -14px; inset-inline-start: 50%; width: 92px; height: 26px; translate: -50% 0;
-  background: rgba(255, 72, 176, .42); rotate: 3deg;
+  background: rgba(255, 212, 0, .42); rotate: 3deg;
 }
 [dir="rtl"] .hero-carte::before { translate: 50% 0; }
 .hero-carte-titre { font-family: var(--affiche); font-size: 1.55rem; line-height: 1.1; color: var(--encre); margin-bottom: 1.1rem; }
@@ -307,7 +308,7 @@ main:focus { outline: none; }
 .stat { display: flex; flex-direction: column-reverse; gap: .35rem; padding: 1.25rem 1.5rem 0; border-inline-start: 2px dashed var(--trait); }
 .stat:first-child { border-inline-start: 0; padding-inline-start: 0; }
 .stat dd { margin: 0; font-family: var(--affiche); font-size: clamp(2rem, 4.2vw, 2.9rem); line-height: 1; color: var(--encre); }
-.stat dd span { background: linear-gradient(transparent 58%, rgba(255, 72, 176, .6) 58%, rgba(255, 72, 176, .6) 92%, transparent 92%); padding-inline: .1em; }
+.stat dd span { background: linear-gradient(transparent 58%, rgba(255, 212, 0, .6) 58%, rgba(255, 212, 0, .6) 92%, transparent 92%); padding-inline: .1em; }
 .stat dt { color: var(--encre-douce); font-size: .97rem; }
 
 /* Enjeux : un manifeste, une ligne par grief */
@@ -342,13 +343,13 @@ main:focus { outline: none; }
 .liste-conseils li { counter-increment: c; display: flex; gap: .8rem; color: var(--encre); }
 .liste-conseils li::before {
   content: counter(c); flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-top: .05rem;
-  border-radius: 50%; background: var(--vert); color: var(--encre); font-family: var(--affiche); font-size: 1.05rem; padding-top: .15em; line-height: 1;
+  border-radius: 50%; background: var(--rose); color: var(--encre); font-family: var(--affiche); font-size: 1.05rem; padding-top: .15em; line-height: 1;
 }
 .anneau { position: relative; width: 160px; height: 160px; flex: none; }
 .anneau svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
 .anneau circle { fill: none; stroke-width: 14; }
 .anneau-fond { stroke: rgba(30, 43, 92, .12); }
-.anneau-valeur { stroke: var(--rose); transition: stroke-dashoffset 1.1s cubic-bezier(.2, .8, .2, 1); }
+.anneau-valeur { stroke: var(--vert); transition: stroke-dashoffset 1.1s cubic-bezier(.2, .8, .2, 1); }
 .anneau-texte { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-family: var(--affiche); font-size: 3rem; line-height: 1; }
 .anneau-texte small { font-family: var(--police); font-size: .9rem; color: var(--encre-faible); margin-top: .2rem; }
 
@@ -392,7 +393,7 @@ input[type="range"]::-moz-range-thumb {
 .jeu-fin h3 { font-size: clamp(2rem, 4.5vw, 3rem); }
 .jeu-fin p { margin: 0; }
 .jeu-chateau { color: var(--encre); width: 72px; height: 72px; }
-.jeu-trophee { color: var(--rose-texte); }
+.jeu-trophee { color: var(--jaune-texte); }
 .jeu-hud {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
   padding-bottom: 1rem; margin-bottom: 1.6rem; border-bottom: 2px solid var(--encre); color: var(--encre-douce); font-weight: 700;
