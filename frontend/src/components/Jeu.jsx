@@ -3,6 +3,7 @@ import { Shield, ShieldOff, Swords, Trophy, RotateCcw, ArrowRight, Castle } from
 import Section from "./Section.jsx";
 import { useLang } from "../i18n/LangContext.jsx";
 import { VAGUES } from "../data/jeu.js";
+import { useProgression } from "../progression/Progression.jsx";
 
 const BOUCLIERS = 3;
 
@@ -27,7 +28,7 @@ export default function Jeu() {
   const [partie, setPartie] = useState(null);
 
   return (
-    <Section id="jeu" surTitre={t("jeu_sur")} titre={t("jeu_titre")} intro={t("jeu_intro")}>
+    <Section id="jeu" surTitre={t("jeu_sur")} titre={t("jeu_titre")} intro={t("jeu_intro")} guide={t("guide_jeu")}>
       <div className="carte carte-large jeu" aria-live="polite">
         {!partie && (
           <div className="jeu-accueil">
@@ -109,6 +110,8 @@ function Vague({ partie, setPartie }) {
 
 function Fin({ partie, onRejouer }) {
   const { t } = useLang();
+  const { gagner } = useProgression();
+  useEffect(() => { gagner("jeu"); }, [gagner]);
   const gagne = partie.boucliers > 0;
   return (
     <div className="jeu-fin">

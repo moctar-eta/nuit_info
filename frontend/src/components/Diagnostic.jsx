@@ -3,6 +3,7 @@ import { ArrowRight, RotateCcw, Lightbulb, Info } from "lucide-react";
 import Section from "./Section.jsx";
 import { useLang } from "../i18n/LangContext.jsx";
 import { QUESTIONS } from "../data/questions.js";
+import { useProgression } from "../progression/Progression.jsx";
 
 const MAX = Math.max;
 
@@ -12,12 +13,14 @@ export default function Diagnostic() {
   const [choix, setChoix] = useState(null);     // réponse sélectionnée à l'étape courante
   const etape = reponses.length;
   const fini = etape >= QUESTIONS.length;
+  const { gagner } = useProgression();
+  useEffect(() => { if (fini) gagner("diagnostic"); }, [fini, gagner]);
 
   const valider = () => { setReponses(r => [...r, choix]); setChoix(null); };
   const recommencer = () => { setReponses([]); setChoix(null); };
 
   return (
-    <Section id="diagnostic" surTitre={t("diag_sur")} titre={t("diag_titre")} intro={t("diag_intro")}>
+    <Section id="diagnostic" surTitre={t("diag_sur")} titre={t("diag_titre")} intro={t("diag_intro")} guide={t("guide_diagnostic")}>
       <div className="carte carte-large" aria-live="polite">
         {fini
           ? <Resultat reponses={reponses} onRecommencer={recommencer} />

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, Languages } from "lucide-react";
 import { useLang } from "../i18n/LangContext.jsx";
 import { useSectionActive } from "../hooks/useApparition.js";
+import { CompteurCles } from "./Cles.jsx";
 
 const LIENS = [
   ["enjeux", "nav_enjeux"],
@@ -54,6 +55,7 @@ export default function Header() {
         </nav>
 
         <div className="entete-actions">
+          <CompteurCles />
           <button type="button" className="btn btn-fantome btn-petit" onClick={basculer} aria-label={t("langue_label")}>
             <Languages size={18} aria-hidden="true" />
             <span>{t("langue_autre")}</span>

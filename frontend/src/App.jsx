@@ -8,6 +8,7 @@ import Jeu from "./components/Jeu.jsx";
 import Parcours from "./components/Parcours.jsx";
 import Rejoindre from "./components/Rejoindre.jsx";
 import Footer from "./components/Footer.jsx";
+import { AnnonceCle } from "./components/Cles.jsx";
 import { useLang } from "./i18n/LangContext.jsx";
 
 // Ordre des sections = ordre du parcours utilisateur :
@@ -29,6 +30,7 @@ export default function App() {
         <Rejoindre />
       </main>
       <Footer />
+      <AnnonceCle />
     </>
   );
 }

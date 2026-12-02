@@ -8,11 +8,14 @@ import "@fontsource/noto-naskh-arabic/700.css";
 import "./styles.css";
 import App from "./App.jsx";
 import { LangProvider } from "./i18n/LangContext.jsx";
+import { ProgressionProvider } from "./progression/Progression.jsx";
 
 createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <LangProvider>
-      <App />
+      <ProgressionProvider>
+        <App />
+      </ProgressionProvider>
     </LangProvider>
   </React.StrictMode>
 );

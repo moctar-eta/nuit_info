@@ -2,12 +2,16 @@ import { useState } from "react";
 import { Coins, Leaf, Recycle } from "lucide-react";
 import Section from "./Section.jsx";
 import { useLang } from "../i18n/LangContext.jsx";
+import { useProgression } from "../progression/Progression.jsx";
 
 // Hypothèse affichée à l'écran : ordre de grandeur, pas une mesure.
 const CO2_PAR_PC_KG = 250;
 
 export default function Simulateur() {
   const { t, nombre } = useLang();
+  const { gagner } = useProgression();
+  // La clé du simulateur se gagne au premier réglage d'un curseur.
+  const regler = setter => v => { setter(v); gagner("simulateur"); };
   const [nb, setNb] = useState(60);
   const [neuf, setNeuf] = useState(750);
   const [recond, setRecond] = useState(80);
@@ -21,12 +25,12 @@ export default function Simulateur() {
   const ratio = coutNeuf ? coutRecond / coutNeuf : 0;
 
   return (
-    <Section id="simulateur" surTitre={t("simu_sur")} titre={t("simu_titre")} intro={t("simu_intro")} variante="section-alt">
+    <Section id="simulateur" surTitre={t("simu_sur")} titre={t("simu_titre")} intro={t("simu_intro")} guide={t("guide_simulateur")} variante="section-alt">
       <div className="simu">
         <div className="carte simu-reglages">
-          <Curseur id="nb" label={t("simu_nb")} valeur={nb} min={1} max={500} pas={1} onChange={setNb} affichage={nombre(nb)} />
-          <Curseur id="neuf" label={t("simu_prix_neuf")} valeur={neuf} min={300} max={1500} pas={10} onChange={setNeuf} affichage={euros(neuf)} />
-          <Curseur id="recond" label={t("simu_prix_recond")} valeur={recond} min={0} max={300} pas={5} onChange={setRecond} affichage={euros(recond)} />
+          <Curseur id="nb" label={t("simu_nb")} valeur={nb} min={1} max={500} pas={1} onChange={regler(setNb)} affichage={nombre(nb)} />
+          <Curseur id="neuf" label={t("simu_prix_neuf")} valeur={neuf} min={300} max={1500} pas={10} onChange={regler(setNeuf)} affichage={euros(neuf)} />
+          <Curseur id="recond" label={t("simu_prix_recond")} valeur={recond} min={0} max={300} pas={5} onChange={regler(setRecond)} affichage={euros(recond)} />
 
           <div className="barres" aria-hidden="true">
             <div className="barre-ligne">

@@ -450,6 +450,67 @@ input[type="range"]::-moz-range-thumb {
 .pied-liens a:hover { color: var(--rose); }
 .pied :focus-visible { outline-color: var(--papier); }
 
+/* Clés du village (en-tête) */
+.cles {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .3rem .7rem;
+  color: var(--encre); text-decoration: none; border: 2px solid var(--encre); border-radius: var(--rayon);
+  background: var(--papier-clair);
+}
+.cles-fentes { display: flex; gap: 3px; }
+.cle-fente {
+  display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%;
+  border: 1.5px dashed var(--encre-faible); color: var(--encre-faible);
+}
+.cle-fente svg { opacity: .35; }
+.cle-gagnee { border: 2px solid var(--encre); background: var(--rose); color: var(--encre); }
+.cle-gagnee svg { opacity: 1; }
+.cles-compte { font-family: var(--affiche); font-size: 1.2rem; line-height: 1; padding-top: .15em; }
+
+/* Mira, la papillonne guide */
+.guide { display: flex; align-items: flex-end; gap: .9rem; margin-top: 1.5rem; max-width: 40rem; }
+.mira-svg { flex: none; overflow: visible; }
+.guide .mira-svg { animation: battement 4s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes battement { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg) translateY(-3px); } }
+.guide-bulle {
+  position: relative; margin: 0 0 .6rem; padding: .8rem 1.1rem; color: var(--encre); font-size: 1rem;
+  background: var(--papier-clair); border: 2px solid var(--encre); border-radius: 14px 14px 14px 2px;
+}
+[dir="rtl"] .guide-bulle { border-radius: 14px 14px 2px 14px; }
+.guide-nom { display: block; font-family: var(--affiche); font-weight: 400; font-size: 1.15rem; line-height: 1.1; margin-bottom: .15rem; }
+
+/* Annonce : clé gagnée */
+.annonce-zone { position: fixed; inset-inline-end: 1.25rem; bottom: 1.25rem; z-index: 150; pointer-events: none; }
+.annonce {
+  display: flex; align-items: center; gap: .8rem; padding: .8rem 1.2rem .8rem .8rem; max-width: 22rem;
+  background: var(--papier-clair); border: 2px solid var(--encre); box-shadow: 6px 6px 0 var(--rose);
+}
+.annonce p { margin: 0; display: grid; color: var(--encre); }
+.annonce strong { font-family: var(--affiche); font-weight: 400; font-size: 1.25rem; line-height: 1.15; }
+.annonce span { font-size: .93rem; color: var(--encre-douce); }
+
+/* Bilan du village (section Rejoindre) */
+.village-etat {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2rem; margin-bottom: 3rem;
+  padding: 1.5rem 1.75rem; border: 3px solid var(--encre); background: var(--papier-clair);
+}
+.village-etat h3 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: .6rem; }
+.village-etat > div { flex: 1 1 18rem; }
+.village-compte { margin: 0; }
+.village-compte span {
+  display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%;
+  font-family: var(--affiche); font-size: 3rem; line-height: 1; padding-top: .12em;
+  background: var(--rose); border: 3px solid var(--encre); color: var(--encre);
+}
+.liens-cles { display: flex; flex-wrap: wrap; gap: .6rem; }
+.liens-cles a {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; padding: .4rem .9rem;
+  border: 2px dashed var(--encre); border-radius: var(--rayon); font-weight: 700; text-decoration: none; color: var(--encre);
+}
+.liens-cles a:hover { border-style: solid; background: var(--papier); }
+.village-libere { background: var(--rose); box-shadow: 8px 8px 0 var(--vert); }
+.village-libere p { color: var(--encre); }
+.village-libere .mira-svg { animation: battement 1.6s ease-in-out infinite; transform-origin: 50% 80%; }
+
 /* Apparition au défilement : volontairement neutre, le seul grand mouvement est l'ouverture */
 .apparition, .apparition.visible { opacity: 1; transform: none; }
 
@@ -485,6 +546,9 @@ input[type="range"]::-moz-range-thumb {
   body { font-size: 1rem; }
   .conteneur { width: min(100% - 2rem, 74rem); }
   .logo span { display: none; }
+  .cles-fentes { display: none; }
+  .guide .mira-svg { width: 56px; height: 56px; }
+  .annonce-zone { inset-inline: 1rem; }
   .hero-fond, [dir="rtl"] .hero-fond { opacity: .35;
     -webkit-mask: radial-gradient(16rem 12rem at 100% 0, #000 20%, transparent 70%); mask: radial-gradient(16rem 12rem at 100% 0, #000 20%, transparent 70%); }
   .stats { grid-template-columns: 1fr; }
