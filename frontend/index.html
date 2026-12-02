@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Le Village Numérique Résistant – Nuit de l'Info 2025
+  Le Village Numérique Résistant – Nuit de l'Info 2026
   Licence : AGPL-3.0 (à confirmer par l'équipe) – voir LICENSE
   Page de départ : squelette + variables CSS + FR/AR + diagnostic d'exemple.
 -->
@@ -155,7 +155,7 @@ const T = {
     rej_a: "Contribuer", rej_a_t: "Propose une idée, un texte, une correction.",
     rej_b: "Partager", rej_b_t: "Parle de NIRD autour de toi.",
     rej_c: "S'informer", rej_c_t: "Le site officiel NIRD",
-    pied: "Projet libre, Nuit de l'Info 2025. ", credits: "Crédits",
+    pied: "Projet libre, Nuit de l'Info 2026. ", credits: "Crédits",
     q_suiv: "Suivant", q_rejouer: "Refaire le diagnostic",
     res_titre: "Ton score d'autonomie", res_sur: "sur 100",
     niv: ["Village assiégé", "Village en éveil", "Village résistant", "Village imprenable"]
@@ -173,7 +173,7 @@ const T = {
     rej_a: "ساهم", rej_a_t: "اقترح فكرة أو نصاً أو تصحيحاً.",
     rej_b: "شارك", rej_b_t: "حدّث من حولك عن NIRD.",
     rej_c: "اطّلع", rej_c_t: "الموقع الرسمي لـ NIRD",
-    pied: "مشروع حر، ليلة المعلوميات 2025. ", credits: "المصادر",
+    pied: "مشروع حر، ليلة المعلوميات 2026. ", credits: "المصادر",
     q_suiv: "التالي", q_rejouer: "أعد التشخيص",
     res_titre: "درجة استقلاليتك", res_sur: "من 100",
     niv: ["قرية محاصرة", "قرية تستيقظ", "قرية مقاومة", "قرية منيعة"]
@@ -195,7 +195,7 @@ const QUESTIONS = [
 ];
 
 /* ===== 6. Moteur : langue + diagnostic ===== */
-let lang = "fr", etape = 0, score = 0;
+let lang = "fr", etape = 0, score = 0, repondu = false;
 const $ = s => document.querySelector(s);
 
 function appliquerLangue() {
@@ -227,15 +227,22 @@ function afficherDiag() {
     liste.append(b);
   });
   zone.append(barre, titre, liste);
+  if (repondu) afficherRetour(q, zone); // changement de langue après une réponse
 }
 
 function repondre(points, q, zone) {
+  if (repondu) return; // empêche de compter deux fois la même question
+  repondu = true;
   score += points;
+  afficherRetour(q, zone);
+}
+
+function afficherRetour(q, zone) {
   zone.querySelectorAll(".choix").forEach(b => b.disabled = true);
   const msg = document.createElement("p"); msg.className = "bulle"; msg.textContent = q.retour[lang];
   const suiv = document.createElement("button");
   suiv.type = "button"; suiv.className = "btn"; suiv.textContent = T[lang].q_suiv;
-  suiv.onclick = () => { etape++; afficherDiag(); };
+  suiv.onclick = () => { etape++; repondu = false; afficherDiag(); };
   zone.append(msg, suiv);
   suiv.focus();
 }
@@ -247,7 +254,7 @@ function afficherResultat(zone, t) {
   const j = document.createElement("div"); j.className = "jauge"; j.textContent = pct + " " + t.res_sur;
   const n = document.createElement("p"); n.textContent = niveau;
   const b = document.createElement("button"); b.type = "button"; b.className = "btn secondaire"; b.textContent = t.q_rejouer;
-  b.onclick = () => { etape = 0; score = 0; afficherDiag(); };
+  b.onclick = () => { etape = 0; score = 0; repondu = false; afficherDiag(); };
   zone.append(titre, j, n, b);
 }
 
