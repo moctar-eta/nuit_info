@@ -16,7 +16,7 @@ export const textes = {
     langue_autre: "العربية",
     langue_label: "Afficher le site en arabe",
 
-    hero_badge: "Nuit de l'Info 2026 · Démarche NIRD",
+    hero_badge: "Nuit de l'Info 2026, démarche NIRD",
     hero_titre_1: "Et si ton école résistait",
     hero_titre_2: "encore et toujours à l'envahisseur numérique ?",
     hero_intro: "Fin de Windows 10, licences coûteuses, données hébergées hors d'Europe : découvre comment ton établissement peut gagner en autonomie, pas à pas, avec un numérique inclusif, responsable et durable.",
@@ -121,7 +121,7 @@ export const textes = {
     langue_autre: "Français",
     langue_label: "Afficher le site en français",
 
-    hero_badge: "ليلة المعلوميات 2026 · مبادرة NIRD",
+    hero_badge: "ليلة المعلوميات 2026، مبادرة NIRD",
     hero_titre_1: "ماذا لو واصلت مدرستك",
     hero_titre_2: "مقاومة الغزو الرقمي؟",
     hero_intro: "نهاية Windows 10، تراخيص باهظة، بيانات مستضافة خارج أوروبا: اكتشف كيف تكسب مؤسستك استقلاليتها خطوة بخطوة، بفضل رقمنة دامجة ومسؤولة ومستدامة.",
